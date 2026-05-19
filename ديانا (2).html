@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديانا </title>
+</head>
+<<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ويب نت | WebNet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --red: #D91C1C;
+    --red-dark: #A80000;
+    --red-light: #FF3B3B;
+    --red-pale: #FFF0F0;
+    --white: #FFFFFF;
+    --gray-light: #F7F7F7;
+    --gray: #888;
+    --text: #1a1a1a;
+    --shadow: 0 4px 24px rgba(217,28,28,0.10);
+    --radius: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Cairo',sans-serif; color:var(--text); background:var(--white); overflow-x:hidden; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width:7px; }
+  ::-webkit-scrollbar-thumb { background:var(--red); border-radius:10px; }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background:var(--red-dark);
+    color:#fff;
+    font-size:13px;
+    padding:6px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee-track {
+    display:inline-block;
+    animation:marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .marquee-track span { margin:0 40px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position:sticky; top:0; z-index:1000;
+    background:var(--white);
+    box-shadow:0 2px 16px rgba(217,28,28,0.12);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 40px; height:70px;
+  }
+  .logo {
+    display:flex; align-items:center; gap:10px;
+    font-family:'Tajawal',sans-serif; font-weight:900; font-size:26px;
+    color:var(--red); text-decoration:none; letter-spacing:-1px;
+  }
+  .logo .dot { color:var(--red-dark); }
+  .logo-icon {
+    width:42px; height:42px; background:var(--red);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:18px; font-weight:900;
+  }
+  .nav-links { display:flex; gap:6px; list-style:none; }
+  .nav-links a {
+    text-decoration:none; color:var(--text); font-weight:600; font-size:15px;
+    padding:8px 16px; border-radius:8px; transition:.2s;
+    cursor:pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { background:var(--red); color:#fff; }
+  .nav-actions { display:flex; gap:10px; align-items:center; }
+  .search-bar {
+    display:flex; align-items:center;
+    border:2px solid #eee; border-radius:30px;
+    padding:0 14px; gap:8px; transition:.2s;
+    background:#fff;
+  }
+  .search-bar:focus-within { border-color:var(--red); }
+  .search-bar input {
+    border:none; outline:none; font-family:'Cairo',sans-serif;
+    font-size:14px; width:140px; background:transparent; direction:rtl;
+  }
+  .search-bar i { color:var(--gray); font-size:14px; }
+  .cart-btn {
+    position:relative; background:var(--red); color:#fff;
+    border:none; border-radius:10px; width:44px; height:44px;
+    font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:.2s;
+  }
+  .cart-btn:hover { background:var(--red-dark); }
+  .cart-count {
+    position:absolute; top:-6px; right:-6px;
+    background:#fff; color:var(--red); font-size:11px;
+    font-weight:700; border-radius:50%; width:20px; height:20px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--red);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display:none; animation:fadeIn .4s ease; }
+  .page.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+  /* ===== HERO SLIDER ===== */
+  .hero {
+    position:relative; height:520px; overflow:hidden;
+    background:linear-gradient(135deg,#A80000 0%,#D91C1C 60%,#FF3B3B 100%);
+  }
+  .slides-container { display:flex; height:100%; transition:transform .7s cubic-bezier(.4,0,.2,1); }
+  .slide {
+    min-width:100%; height:100%; display:flex; align-items:center;
+    justify-content:space-between; padding:0 80px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0;
+    background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="80" cy="20" r="40" fill="rgba(255,255,255,0.05)"/><circle cx="20" cy="80" r="30" fill="rgba(255,255,255,0.04)"/></svg>');
+    background-size:cover;
+  }
+  .slide-content { color:#fff; z-index:1; }
+  .slide-content h1 { font-size:48px; font-weight:900; line-height:1.2; margin-bottom:12px; text-shadow:0 2px 16px rgba(0,0,0,0.2); }
+  .slide-content p { font-size:18px; opacity:.9; margin-bottom:28px; }
+  .slide-content .btn-white {
+    background:#fff; color:var(--red); padding:14px 34px;
+    border-radius:30px; font-weight:700; font-size:16px;
+    text-decoration:none; display:inline-block; transition:.2s;
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+    cursor:pointer; border:none;
+  }
+  .slide-content .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+  .slide-img { font-size:180px; z-index:1; opacity:.85; filter:drop-shadow(0 10px 40px rgba(0,0,0,0.3)); }
+  .slide-dots {
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:10;
+  }
+  .dot {
+    width:10px; height:10px; border-radius:5px; background:rgba(255,255,255,0.4);
+    cursor:pointer; transition:.3s;
+  }
+  .dot.active { width:28px; background:#fff; }
+  .slider-btn {
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:rgba(255,255,255,0.2); color:#fff; border:2px solid rgba(255,255,255,0.4);
+    width:44px; height:44px; border-radius:50%; font-size:18px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(4px); transition:.2s; z-index:10;
+  }
+  .slider-btn:hover { background:rgba(255,255,255,0.35); }
+  .slider-btn.prev { right:20px; }
+  .slider-btn.next { left:20px; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title { text-align:center; padding:50px 40px 20px; }
+  .section-title h2 { font-size:32px; font-weight:900; color:var(--text); }
+  .section-title h2 span { color:var(--red); }
+  .section-title p { color:var(--gray); margin-top:8px; font-size:16px; }
+  .underline {
+    width:60px; height:4px; background:var(--red);
+    border-radius:2px; margin:12px auto 0;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .categories { display:flex; gap:14px; padding:0 40px 40px; flex-wrap:wrap; justify-content:center; }
+  .cat-btn {
+    border:2px solid #eee; border-radius:30px; padding:10px 22px;
+    font-family:'Cairo',sans-serif; font-size:14px; font-weight:600;
+    cursor:pointer; background:#fff; transition:.2s; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .cat-btn:hover, .cat-btn.active { border-color:var(--red); background:var(--red); color:#fff; }
+
+  /* ===== PRODUCTS GRID ===== */
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px; padding:0 40px 60px; }
+  .product-card {
+    background:#fff; border-radius:var(--radius); border:1.5px solid #f0f0f0;
+    overflow:hidden; transition:.3s; cursor:pointer;
+    box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  }
+  .product-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--red); }
+  .product-img {
+    height:180px; background:linear-gradient(135deg,var(--red-pale),#fff);
+    display:flex; align-items:center; justify-content:center;
+    font-size:72px; position:relative; overflow:hidden;
+  }
+  .product-badge {
+    position:absolute; top:12px; right:12px;
+    background:var(--red); color:#fff; font-size:11px;
+    font-weight:700; padding:4px 10px; border-radius:20px;
+  }
+  .product-body { padding:16px; }
+  .product-body h3 { font-size:16px; font-weight:700; margin-bottom:6px; }
+  .product-body .desc { font-size:13px; color:var(--gray); margin-bottom:12px; line-height:1.6; }
+  .product-footer { display:flex; align-items:center; justify-content:space-between; }
+  .price { font-size:20px; font-weight:900; color:var(--red); }
+  .price .currency { font-size:13px; font-weight:600; }
+  .add-to-cart {
+    background:var(--red); color:#fff; border:none;
+    border-radius:8px; padding:8px 16px; font-family:'Cairo',sans-serif;
+    font-size:13px; font-weight:600; cursor:pointer; transition:.2s;
+    display:flex; align-items:center; gap:6px;
+  }
+  .add-to-cart:hover { background:var(--red-dark); }
+
+  /* ===== ABOUT PAGE ===== */
+  .about-hero {
+    background:linear-gradient(135deg,var(--red-dark),var(--red));
+    color:#fff; padding:80px 80px 60px; text-align:center;
+  }
+  .about-hero h1 { font-size:42px; font-weight:900; margin-bottom:16px; }
+  .about-hero p { font-size:18px; opacity:.9; max-width:600px; margin:0 auto; line-height:1.8; }
+  .about-stats {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    background:#fff; box-shadow:0 8px 40px rgba(217,28,28,0.12);
+    border-radius:var(--radius); margin:40px 80px;
+    overflow:hidden;
+  }
+  .stat {
+    text-align:center; padding:40px 20px; border-left:1px solid #f0f0f0;
+  }
+  .stat:last-child { border-left:none; }
+  .stat-num { font-size:42px; font-weight:900; color:var(--red); }
+  .stat-label { font-size:15px; color:var(--gray); margin-top:6px; }
+  .about-content { padding:0 80px 60px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .about-text h2 { font-size:30px; font-weight:900; margin-bottom:16px; }
+  .about-text h2 span { color:var(--red); }
+  .about-text p { color:var(--gray); line-height:1.9; font-size:15px; margin-bottom:16px; }
+  .about-icon { font-size:200px; text-align:center; opacity:.15; color:var(--red); }
+  .values { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  .value-card {
+    background:var(--red-pale); border-radius:12px; padding:20px;
+    border-right:4px solid var(--red);
+  }
+  .value-card h4 { font-weight:700; color:var(--red); margin-bottom:6px; }
+  .value-card p { font-size:13px; color:var(--gray); }
+
+  /* ===== CONTACT PAGE ===== */
+  .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:0; min-height:600px; }
+  .contact-info {
+    background:linear-gradient(135deg,var(--red-dark),var(--red));
+    color:#fff; padding:60px;
+  }
+  .contact-info h2 { font-size:32px; font-weight:900; margin-bottom:8px; }
+  .contact-info > p { opacity:.85; margin-bottom:40px; font-size:15px; }
+  .contact-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:28px; }
+  .contact-icon {
+    width:44px; height:44px; background:rgba(255,255,255,0.15);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+  }
+  .contact-item h4 { font-size:13px; opacity:.7; margin-bottom:4px; }
+  .contact-item p { font-size:15px; font-weight:600; }
+  .social-links { display:flex; gap:12px; margin-top:40px; }
+  .soc-btn {
+    width:44px; height:44px; background:rgba(255,255,255,0.15);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:#fff; text-decoration:none; transition:.2s;
+  }
+  .soc-btn:hover { background:rgba(255,255,255,0.3); }
+  .contact-form { padding:60px; background:#fff; }
+  .contact-form h2 { font-size:28px; font-weight:900; margin-bottom:28px; }
+  .form-group { margin-bottom:20px; }
+  .form-group label { font-size:14px; font-weight:600; color:var(--text); display:block; margin-bottom:8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; border:2px solid #eee; border-radius:10px;
+    padding:12px 16px; font-family:'Cairo',sans-serif; font-size:15px;
+    outline:none; transition:.2s; resize:none; direction:rtl;
+    background:#fff;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--red); }
+  .btn-red {
+    background:var(--red); color:#fff; border:none; border-radius:10px;
+    padding:14px 36px; font-family:'Cairo',sans-serif; font-size:16px;
+    font-weight:700; cursor:pointer; width:100%; transition:.2s;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn-red:hover { background:var(--red-dark); }
+
+  /* ===== CART MODAL ===== */
+  .overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.5);
+    z-index:2000; display:none; align-items:center; justify-content:flex-start;
+    backdrop-filter:blur(3px);
+  }
+  .overlay.open { display:flex; }
+  .cart-panel {
+    width:380px; height:100vh; background:#fff;
+    box-shadow:-8px 0 40px rgba(0,0,0,0.2);
+    display:flex; flex-direction:column; animation:slideIn .3s ease;
+  }
+  @keyframes slideIn { from{transform:translateX(-100%)} to{transform:none} }
+  .cart-header {
+    padding:24px; background:var(--red); color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cart-header h3 { font-size:20px; font-weight:700; }
+  .close-btn { background:none; border:none; color:#fff; font-size:22px; cursor:pointer; }
+  .cart-items { flex:1; overflow-y:auto; padding:20px; }
+  .cart-empty { text-align:center; color:var(--gray); padding:60px 0; }
+  .cart-empty i { font-size:60px; margin-bottom:16px; color:#ddd; display:block; }
+  .cart-item {
+    display:flex; gap:12px; align-items:center;
+    border-bottom:1px solid #f0f0f0; padding:14px 0;
+  }
+  .ci-img { font-size:36px; width:50px; text-align:center; }
+  .ci-name { flex:1; font-weight:600; font-size:14px; }
+  .ci-price { color:var(--red); font-weight:700; font-size:14px; }
+  .ci-remove { background:none; border:none; color:#ccc; font-size:16px; cursor:pointer; transition:.2s; }
+  .ci-remove:hover { color:var(--red); }
+  .cart-footer { padding:20px; border-top:2px solid #f0f0f0; }
+  .total-row { display:flex; justify-content:space-between; font-size:18px; font-weight:700; margin-bottom:16px; }
+  .total-row span:last-child { color:var(--red); }
+
+  /* ===== PAYMENT SECTION ===== */
+  .payment-section { padding:40px 80px 60px; }
+  .payment-section h2 { font-size:26px; font-weight:900; margin-bottom:24px; }
+  .payment-section h2 span { color:var(--red); }
+  .payment-cards { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:40px; }
+  .payment-card {
+    background:#fff; border:2px solid #f0f0f0; border-radius:var(--radius);
+    padding:20px 30px; text-align:center; min-width:130px;
+    transition:.2s; cursor:pointer;
+  }
+  .payment-card:hover { border-color:var(--red); }
+  .payment-card i { font-size:32px; color:var(--red); display:block; margin-bottom:8px; }
+  .payment-card span { font-size:13px; font-weight:600; }
+  .payment-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .step {
+    background:var(--red-pale); border-radius:var(--radius); padding:24px;
+    text-align:center; border-top:4px solid var(--red);
+  }
+  .step-num {
+    width:36px; height:36px; background:var(--red); color:#fff;
+    border-radius:50%; font-size:16px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 12px;
+  }
+  .step h4 { font-weight:700; margin-bottom:6px; font-size:15px; }
+  .step p { font-size:13px; color:var(--gray); }
+
+  /* ===== VIDEO SECTION ===== */
+  .video-section {
+    background:linear-gradient(135deg,var(--red-dark),var(--red));
+    padding:60px 80px; text-align:center; color:#fff;
+  }
+  .video-section h2 { font-size:30px; font-weight:900; margin-bottom:12px; }
+  .video-section p { opacity:.85; margin-bottom:32px; font-size:16px; }
+  .video-container {
+    max-width:720px; margin:0 auto;
+    background:rgba(0,0,0,0.3); border-radius:var(--radius);
+    aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; border:3px solid rgba(255,255,255,0.2);
+  }
+  .video-placeholder {
+    text-align:center; color:#fff;
+  }
+  .play-btn {
+    width:80px; height:80px; background:rgba(255,255,255,0.9);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    margin:0 auto 16px; font-size:32px; color:var(--red); cursor:pointer;
+    transition:.3s; box-shadow:0 4px 30px rgba(0,0,0,0.3);
+  }
+  .play-btn:hover { transform:scale(1.1); }
+  .video-placeholder p { font-size:16px; opacity:.8; }
+  .video-steps { display:flex; gap:20px; max-width:720px; margin:28px auto 0; flex-wrap:wrap; justify-content:center; }
+  .vstep { background:rgba(255,255,255,0.12); border-radius:10px; padding:14px 20px; text-align:center; min-width:140px; }
+  .vstep i { font-size:22px; margin-bottom:6px; display:block; }
+  .vstep span { font-size:13px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background:var(--text); color:#fff; padding:50px 80px 24px;
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-brand .logo { color:#fff; font-size:24px; margin-bottom:16px; }
+  .footer-brand p { color:#aaa; font-size:14px; line-height:1.8; }
+  .footer-col h4 { font-weight:700; margin-bottom:16px; color:#fff; font-size:15px; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:8px; }
+  .footer-col ul li a { color:#aaa; text-decoration:none; font-size:14px; transition:.2s; }
+  .footer-col ul li a:hover { color:var(--red-light); }
+  .footer-social { display:flex; gap:10px; margin-top:16px; }
+  .footer-soc {
+    width:38px; height:38px; border-radius:8px; background:#333;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; text-decoration:none; font-size:16px; transition:.2s;
+  }
+  .footer-soc:hover { background:var(--red); }
+  .footer-bottom {
+    border-top:1px solid #333; padding-top:20px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:#666; font-size:13px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+    background:var(--red); color:#fff; padding:14px 28px;
+    border-radius:30px; font-size:15px; font-weight:600;
+    box-shadow:0 4px 20px rgba(217,28,28,0.3);
+    z-index:9999; opacity:0; transition:.3s; pointer-events:none;
+  }
+  .toast.show { opacity:1; }
+
+  /* ===== SEARCH RESULTS ===== */
+  .search-results-bar {
+    background:var(--red-pale); padding:14px 40px;
+    border-bottom:2px solid #ffd0d0; display:none;
+    align-items:center; justify-content:space-between;
+  }
+  .search-results-bar.show { display:flex; }
+  .search-results-bar span { font-weight:600; color:var(--red); }
+  .clear-search { background:none; border:none; color:var(--gray); cursor:pointer; font-size:13px; font-family:'Cairo',sans-serif; }
+
+  @media(max-width:900px) {
+    nav { padding:0 20px; }
+    .nav-links { display:none; }
+    .slide { padding:0 30px; }
+    .slide-content h1 { font-size:28px; }
+    .slide-img { font-size:100px; }
+    .products-grid { grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); padding:0 20px 40px; }
+    .about-stats { grid-template-columns:1fr 1fr; margin:20px; }
+    .about-content { grid-template-columns:1fr; padding:0 20px 40px; gap:20px; }
+    .contact-wrapper { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .payment-section { padding:40px 20px; }
+    .payment-steps { grid-template-columns:1fr 1fr; }
+    .video-section { padding:40px 20px; }
+    footer { padding:40px 20px 20px; }
+    .categories { padding:0 20px 30px; }
+    .section-title { padding:40px 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP MARQUEE BAR -->
+<div class="top-bar">
+  <div class="marquee-track">
+    <span>🔴 عروض حصرية على الهواتف الذكية</span>
+    <span>📦 شحن مجاني على الطلبات فوق 100$</span>
+    <span>💳 أقساط بدون فوائد</span>
+    <span>🎓 خصم 20% على الأجهزة التعليمية</span>
+    <span>🔌 أجهزة كهربائية باسعار منافسة</span>
+    <span>💻 حواسيب وأجهزة لوحية بأفضل الأسعار</span>
+    <span>🔴 عروض حصرية على الهواتف الذكية</span>
+    <span>📦 شحن مجاني على الطلبات فوق 100$</span>
+    <span>💳 أقساط بدون فوائد</span>
+    <span>🎓 خصم 20% على الأجهزة التعليمية</span>
+    <span>🔌 أجهزة كهربائية باسعار منافسة</span>
+    <span>💻 حواسيب وأجهزة لوحية بأفضل الأسعار</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" onclick="showPage('home')">
+    <div class="logo-icon">WN</div>
+    ويب<span class="dot">نت</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a></li>
+    <li><a onclick="showPage('products')" id="nav-products">المنتجات</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">عن الشركة</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="ابحث عن منتج..." oninput="handleSearch(this.value)">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH RESULTS BAR -->
+<div class="search-results-bar" id="searchResultsBar">
+  <span id="searchResultsText"></span>
+  <button class="clear-search" onclick="clearSearch()">مسح البحث ✕</button>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <div class="hero">
+    <div class="slides-container" id="slider">
+      <div class="slide">
+        <div class="slide-content">
+          <h1>أحدث الهواتف الذكية<br>بأسعار لا تُقاوم</h1>
+          <p>اكتشف تشكيلتنا الواسعة من أفضل العلامات التجارية</p>
+          <button class="btn-white" onclick="showPage('products');filterCat('phones')">تسوق الآن</button>
+        </div>
+        <div class="slide-img">📱</div>
+      </div>
+      <div class="slide">
+        <div class="slide-content">
+          <h1>حواسيب وأجهزة لوحية<br>للإنتاجية العالية</h1>
+          <p>قوة الأداء في يديك — للعمل والدراسة والترفيه</p>
+          <button class="btn-white" onclick="showPage('products');filterCat('computers')">استعرض الحواسيب</button>
+        </div>
+        <div class="slide-img">💻</div>
+      </div>
+      <div class="slide">
+        <div class="slide-content">
+          <h1>أجهزة تعليمية<br>للجيل القادم</h1>
+          <p>تكنولوجيا تعليمية متطورة تلهم الإبداع</p>
+          <button class="btn-white" onclick="showPage('products');filterCat('education')">اكتشف المزيد</button>
+        </div>
+        <div class="slide-img">🎓</div>
+      </div>
+      <div class="slide">
+        <div class="slide-content">
+          <h1>إكسسوارات إلكترونية<br>احترافية</h1>
+          <p>كل ما تحتاجه لإكمال تجربتك الرقمية</p>
+          <button class="btn-white" onclick="showPage('products');filterCat('accessories')">تصفح الإكسسوارات</button>
+        </div>
+        <div class="slide-img">🎧</div>
+      </div>
+    </div>
+    <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-right"></i></button>
+    <button class="slider-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-left"></i></button>
+    <div class="slide-dots" id="dots"></div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="section-title">
+    <h2>منتجات <span>مميزة</span></h2>
+    <p>اختيار خبرائنا لأفضل المنتجات</p>
+    <div class="underline"></div>
+  </div>
+  <div class="products-grid" id="homeProducts"></div>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <h2>🎬 دليل استخدام الموقع</h2>
+    <p>شاهد كيف يمكنك التسوق والطلب بكل سهولة</p>
+    <div class="video-container">
+      <div class="video-placeholder">
+        <div class="play-btn" onclick="playVideo()"><i class="fas fa-play"></i></div>
+        <p>انقر للمشاهدة — دليل الشراء من ويب نت</p>
+      </div>
+    </div>
+    <div class="video-steps">
+      <div class="vstep"><i class="fas fa-search"></i><span>ابحث عن المنتج</span></div>
+      <div class="vstep"><i class="fas fa-cart-plus"></i><span>أضف للسلة</span></div>
+      <div class="vstep"><i class="fas fa-credit-card"></i><span>اختر طريقة الدفع</span></div>
+      <div class="vstep"><i class="fas fa-truck"></i><span>استلم طلبك</span></div>
+    </div>
+  </div>
+
+  <!-- PAYMENT SECTION -->
+  <div class="payment-section">
+    <h2>💳 وسائل <span>الدفع</span></h2>
+    <div class="payment-cards">
+      <div class="payment-card"><i class="fab fa-cc-visa"></i><span>Visa</span></div>
+      <div class="payment-card"><i class="fab fa-cc-mastercard"></i><span>Mastercard</span></div>
+      <div class="payment-card"><i class="fab fa-paypal"></i><span>PayPal</span></div>
+      <div class="payment-card"><i class="fas fa-mobile-alt"></i><span>الدفع الإلكتروني</span></div>
+      <div class="payment-card"><i class="fas fa-money-bill-wave"></i><span>الدفع عند الاستلام</span></div>
+      <div class="payment-card"><i class="fas fa-university"></i><span>تحويل بنكي</span></div>
+    </div>
+    <h2>📋 خطوات <span>الشراء</span></h2>
+    <div class="payment-steps">
+      <div class="step"><div class="step-num">1</div><h4>اختر المنتج</h4><p>تصفح المنتجات وأضف ما تريده إلى سلة التسوق</p></div>
+      <div class="step"><div class="step-num">2</div><h4>راجع السلة</h4><p>تأكد من الكميات والأسعار قبل الشراء</p></div>
+      <div class="step"><div class="step-num">3</div><h4>اختر الدفع</h4><p>حدد طريقة الدفع الأنسب لك</p></div>
+      <div class="step"><div class="step-num">4</div><h4>استلم طلبك</h4><p>سيصلك طلبك خلال 2-5 أيام عمل</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PRODUCTS PAGE ==================== -->
+<div class="page" id="page-products">
+  <div class="section-title">
+    <h2>جميع <span>المنتجات</span></h2>
+    <p>تشكيلة واسعة من أفضل الأجهزة والإكسسوارات</p>
+    <div class="underline"></div>
+  </div>
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('all',this)"><i class="fas fa-th"></i> الكل</button>
+    <button class="cat-btn" onclick="filterCat('phones',this)"><i class="fas fa-mobile-alt"></i> هواتف خلوية</button>
+    <button class="cat-btn" onclick="filterCat('electric',this)"><i class="fas fa-plug"></i> أجهزة كهربائية</button>
+    <button class="cat-btn" onclick="filterCat('education',this)"><i class="fas fa-graduation-cap"></i> أجهزة تعليمية</button>
+    <button class="cat-btn" onclick="filterCat('computers',this)"><i class="fas fa-laptop"></i> حواسيب</button>
+    <button class="cat-btn" onclick="filterCat('tablets',this)"><i class="fas fa-tablet-alt"></i> أجهزة لوحية</button>
+    <button class="cat-btn" onclick="filterCat('accessories',this)"><i class="fas fa-headphones"></i> إكسسوارات</button>
+  </div>
+  <div class="products-grid" id="allProducts"></div>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>🌐 من نحن</h1>
+    <p>ويب نت — وجهتك الأولى للتكنولوجيا الحديثة في المنطقة العربية. نقدم أفضل المنتجات الإلكترونية بأسعار تنافسية وخدمة عملاء استثنائية.</p>
+  </div>
+  <div class="about-stats">
+    <div class="stat"><div class="stat-num">+15K</div><div class="stat-label">عميل راضٍ</div></div>
+    <div class="stat"><div class="stat-num">+500</div><div class="stat-label">منتج متاح</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">سنوات خبرة</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">دعم فني</div></div>
+  </div>
+  <div class="about-content">
+    <div class="about-text">
+      <h2>نبذة عن <span>ويب نت</span></h2>
+      <p>تأسست شركة ويب نت عام 2016 برؤية واضحة: جعل التكنولوجيا في متناول الجميع. نحن متخصصون في توفير أحدث الأجهزة الإلكترونية من هواتف وحواسيب وأجهزة تعليمية وكهربائية وإكسسوارات عالية الجودة.</p>
+      <p>نتعاون مع أبرز العلامات التجارية العالمية لنضمن لعملائنا منتجات أصلية بضمان رسمي وأسعار تنافسية لا مثيل لها في السوق.</p>
+      <div class="values">
+        <div class="value-card"><h4>🎯 الجودة</h4><p>منتجات أصلية معتمدة بضمان رسمي من الشركة المصنعة</p></div>
+        <div class="value-card"><h4>💰 الأسعار</h4><p>أفضل الأسعار مع عروض حصرية على مدار السنة</p></div>
+        <div class="value-card"><h4>🚀 التوصيل</h4><p>شحن سريع وآمن لجميع المناطق</p></div>
+        <div class="value-card"><h4>🛡️ الضمان</h4><p>ضمان معتمد وخدمة ما بعد البيع</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:180px;opacity:.08;color:var(--red);">🌐</div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div class="page" id="page-contact">
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h2>📞 تواصل معنا</h2>
+      <p>نحن هنا لخدمتك — لا تتردد في التواصل معنا</p>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4>العنوان</h4><p>شارع الملك عبدالله، عمّان، الأردن</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div><h4>الهاتف</h4><p>+962 79 123 4567</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div><h4>البريد الإلكتروني</h4><p>info@webnet.jo</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div><h4>ساعات العمل</h4><p>السبت - الخميس: 9 صباحاً - 9 مساءً</p></div>
+      </div>
+      <div class="social-links">
+        <a class="soc-btn" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a class="soc-btn" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="soc-btn" href="#"><i class="fab fa-twitter"></i></a>
+        <a class="soc-btn" href="#"><i class="fab fa-whatsapp"></i></a>
+        <a class="soc-btn" href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h2>أرسل رسالة</h2>
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="أدخل اسمك الكامل">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" placeholder="+962 ...">
+      </div>
+      <div class="form-group">
+        <label>الموضوع</label>
+        <select>
+          <option>استفسار عن منتج</option>
+          <option>طلب دعم فني</option>
+          <option>شكوى</option>
+          <option>اقتراح</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>رسالتك</label>
+        <textarea rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+      <button class="btn-red" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+        <div class="logo-icon">WN</div>
+        <span>ويب<span style="color:#FF3B3B">نت</span></span>
+      </div>
+      <p>وجهتك الأولى للتكنولوجيا الحديثة — جودة، أسعار تنافسية، وخدمة استثنائية.</p>
+      <div class="footer-social" style="margin-top:16px;">
+        <a class="footer-soc" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a class="footer-soc" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="footer-soc" href="#"><i class="fab fa-twitter"></i></a>
+        <a class="footer-soc" href="#"><i class="fab fa-whatsapp"></i></a>
+        <a class="footer-soc" href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>الصفحات</h4>
+      <ul>
+        <li><a onclick="showPage('home')">الرئيسية</a></li>
+        <li><a onclick="showPage('products')">المنتجات</a></li>
+        <li><a onclick="showPage('about')">عن الشركة</a></li>
+        <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الفئات</h4>
+      <ul>
+        <li><a onclick="showPage('products');filterCat('phones')">هواتف خلوية</a></li>
+        <li><a onclick="showPage('products');filterCat('computers')">حواسيب</a></li>
+        <li><a onclick="showPage('products');filterCat('tablets')">أجهزة لوحية</a></li>
+        <li><a onclick="showPage('products');filterCat('accessories')">إكسسوارات</a></li>
+        <li><a onclick="showPage('products');filterCat('electric')">أجهزة كهربائية</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الدعم</h4>
+      <ul>
+        <li><a href="#">سياسة الإرجاع</a></li>
+        <li><a href="#">الضمان</a></li>
+        <li><a href="#">الشحن والتوصيل</a></li>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+        <li><a href="#">الدعم الفني</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 ويب نت — جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ في الأردن</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p>سلتك فارغة</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>المجموع الكلي:</span>
+        <span id="cartTotal">0 $</span>
+      </div>
+      <button class="btn-red" onclick="checkout()"><i class="fas fa-credit-card"></i> إتمام الشراء</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== PRODUCTS DATA =====
+const products = [
+  { id:1, name:'Samsung Galaxy S24 Ultra', cat:'phones', price:1199, emoji:'📱', desc:'شاشة 6.8 بوصة، كاميرا 200MP، بطارية 5000mAh، معالج Snapdragon 8 Gen 3', badge:'جديد' },
+  { id:2, name:'iPhone 15 Pro Max', cat:'phones', price:1399, emoji:'📱', desc:'شريحة A17 Pro، كاميرا 48MP، تيتانيوم، شاشة Super Retina XDR', badge:'الأفضل مبيعاً' },
+  { id:3, name:'Xiaomi 14 Pro', cat:'phones', price:899, emoji:'📱', desc:'كاميرا Leica، شاشة AMOLED 120Hz، شحن 120W، ذاكرة 512GB' },
+  { id:4, name:'OnePlus 12', cat:'phones', price:799, emoji:'📱', desc:'معالج Snapdragon 8 Gen 3، شحن 100W، بطارية 5400mAh، RAM 16GB' },
+  { id:5, name:'MacBook Pro M3', cat:'computers', price:2499, emoji:'💻', desc:'معالج Apple M3 Pro، شاشة Liquid Retina 14 بوصة، 18GB RAM، 512GB SSD', badge:'جديد' },
+  { id:6, name:'Dell XPS 15', cat:'computers', price:1899, emoji:'💻', desc:'Core i9-13900H، NVIDIA RTX 4070، شاشة OLED 4K، 32GB RAM' },
+  { id:7, name:'HP Spectre x360', cat:'computers', price:1599, emoji:'💻', desc:'Core i7، شاشة OLED تعمل باللمس، تصميم قابل للطي 360 درجة' },
+  { id:8, name:'iPad Pro 13" M4', cat:'tablets', price:1299, emoji:'📱', desc:'معالج M4، شاشة OLED 13 بوصة، Apple Pencil Pro، 256GB', badge:'جديد' },
+  { id:9, name:'Samsung Galaxy Tab S9 Ultra', cat:'tablets', price:1099, emoji:'📱', desc:'شاشة AMOLED 14.6 بوصة، S Pen، 12GB RAM، 5G' },
+  { id:10, name:'Lenovo Tab P12', cat:'tablets', price:499, emoji:'📱', desc:'شاشة 12.7 بوصة، مكبرات صوت JBL، بطارية 10200mAh، Android 13' },
+  { id:11, name:'Smart TV Samsung 65"', cat:'electric', price:899, emoji:'📺', desc:'شاشة QLED 4K، HDR, تقنية Tizen، بث مباشر وذكاء اصطناعي' },
+  { id:12, name:'LG مكيف هواء 18000 BTU', cat:'electric', price:699, emoji:'❄️', desc:'إنفرتر، طاقة A++، تبريد وتدفئة، تحكم عبر التطبيق' },
+  { id:13, name:'Dyson V15 Detect', cat:'electric', price:749, emoji:'🔌', desc:'مكنسة كهربائية لاسلكية، كشف الغبار بالليزر، 60 دقيقة بطارية', badge:'مميز' },
+  { id:14, name:'LeapFrog Academy', cat:'education', price:199, emoji:'🎓', desc:'جهاز تعليمي للأطفال 3-6 سنوات، تطبيقات تفاعلية، بدون إنترنت' },
+  { id:15, name:'Wacom Cintiq 16', cat:'education', price:649, emoji:'✏️', desc:'لوح رسم تعليمي احترافي، شاشة 16 بوصة، 8192 مستوى ضغط' },
+  { id:16, name:'Osmo Genius Kit', cat:'education', price:99, emoji:'🧩', desc:'مجموعة تعليمية للأطفال، تجمع بين الواقع والرقمي، لعمر 6-10 سنوات' },
+  { id:17, name:'AirPods Pro 3', cat:'accessories', price:279, emoji:'🎧', desc:'إلغاء ضوضاء ANC، صوت مكاني، ضد الماء، 6 ساعات تشغيل', badge:'جديد' },
+  { id:18, name:'Sony WH-1000XM5', cat:'accessories', price:349, emoji:'🎧', desc:'إلغاء ضوضاء صناعة الصوت، 30 ساعة بطارية، جودة LDAC' },
+  { id:19, name:'Anker PowerBank 30000mAh', cat:'accessories', price:89, emoji:'🔋', desc:'شحن سريع 65W، 3 منافذ USB، يشحن جهازين في آن واحد' },
+  { id:20, name:'Logitech MX Master 3S', cat:'accessories', price:99, emoji:'🖱️', desc:'ماوس لاسلكي احترافي، عجلة الم scroll الصامتة، تتصل بـ3 أجهزة' },
+];
+
+let cart = [];
+let currentSlide = 0;
+let currentFilter = 'all';
+
+// ===== RENDER PRODUCTS =====
+function renderProducts(list, containerId) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = list.length === 0
+    ? '<p style="text-align:center;color:var(--gray);padding:60px;grid-column:1/-1;">لا توجد منتجات تطابق بحثك</p>'
+    : list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <span>${p.emoji}</span>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="product-footer">
+          <div class="price"><span class="currency">$ </span>${p.price.toLocaleString()}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">
+            <i class="fas fa-cart-plus"></i> أضف
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCat(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+  renderProducts(filtered, 'allProducts');
+}
+
+// ===== SEARCH =====
+function handleSearch(q) {
+  const bar = document.getElementById('searchResultsBar');
+  const txt = document.getElementById('searchResultsText');
+  if (!q.trim()) { bar.classList.remove('show'); return; }
+  const results = products.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.desc.includes(q));
+  bar.classList.add('show');
+  txt.textContent = `نتائج البحث عن "${q}": ${results.length} منتج`;
+  showPage('products');
+  renderProducts(results, 'allProducts');
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResultsBar').classList.remove('show');
+  filterCat(currentFilter);
+}
+
+// ===== CART =====
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; } else { cart.push({...p, qty:1}); }
+  updateCart();
+  showToast(`✅ تمت إضافة "${p.name}" للسلة`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.reduce((s,x) => s+x.qty, 0);
+  const total = cart.reduce((s,x) => s + x.price*x.qty, 0);
+  document.getElementById('cartTotal').textContent = `$ ${total.toLocaleString()}`;
+  const ci = document.getElementById('cartItems');
+  if (!cart.length) {
+    ci.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-cart"></i><p>سلتك فارغة</p></div>';
+  } else {
+    ci.innerHTML = cart.map(x => `
+      <div class="cart-item">
+        <div class="ci-img">${x.emoji}</div>
+        <div class="ci-name">${x.name} <br><small style="color:var(--gray)">الكمية: ${x.qty}</small></div>
+        <div class="ci-price">$ ${(x.price*x.qty).toLocaleString()}</div>
+        <button class="ci-remove" onclick="removeFromCart(${x.id})"><i class="fas fa-trash"></i></button>
+      </div>`).join('');
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function closeCartOutside(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+function checkout() {
+  if (!cart.length) { showToast('⚠️ سلتك فارغة!'); return; }
+  cart = []; updateCart(); toggleCart();
+  showToast('🎉 تم تقديم طلبك بنجاح! سنتواصل معك قريباً');
+}
+
+// ===== PAGES =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== SLIDER =====
+function initSlider() {
+  const dots = document.getElementById('dots');
+  const count = document.querySelectorAll('.slide').length;
+  for (let i=0;i<count;i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = () => goToSlide(i);
+    dots.appendChild(d);
+  }
+}
+
+function goToSlide(i) {
+  currentSlide = i;
+  document.getElementById('slider').style.transform = `translateX(${i*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,j) => d.classList.toggle('active', j===i));
+}
+
+function changeSlide(dir) {
+  const count = document.querySelectorAll('.slide').length;
+  currentSlide = (currentSlide - dir + count) % count;
+  goToSlide(currentSlide);
+}
+
+setInterval(() => changeSlide(-1), 5000);
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== CONTACT =====
+function sendMessage() {
+  showToast('✅ تم إرسال رسالتك بنجاح! سنرد عليك خلال 24 ساعة');
+}
+
+// ===== VIDEO =====
+function playVideo() {
+  showToast('▶️ سيتم إضافة الفيديو التوضيحي قريباً');
+}
+
+// ===== INIT =====
+initSlider();
+renderProducts(products.slice(0,8), 'homeProducts');
+renderProducts(products, 'allProducts');
+</script>
+</body>
+</html>body>
+    
+</body>
+</html>
